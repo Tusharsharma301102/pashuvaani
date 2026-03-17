@@ -8,36 +8,42 @@ const AboutUs = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-r from-[#1FA7A6] via-[#38C2B4] to-[#78D65C]" data-testid="AboutUs-section">        <div className="max-w-4xl mx-auto px-6 text-center space-y-6">
-        <h1 className="heading-font text-4xl lg:text-5xl font-bold text-white">
+      <section className="py-16 md:py-24 bg-gradient-to-r from-[#1FA7A6] via-[#38C2B4] to-[#78D65C]" data-testid="AboutUs-section">        <div className="max-w-4xl mx-auto px-6 text-center space-y-4 md:space-y-6">
+        <h1 className="heading-font text-3xl md:text-4xl lg:text-5xl font-bold text-white">
           About PashuVaani
         </h1>
-        <p className="heading-font text-xl lg:text-xl font-bold text-white">
-          The Voice of Animal Health
+        <p className="heading-font text-lg md:text-xl lg:text-xl font-bold text-white">
+          Animals communicate constantly
         </p>
       </div>
       </section>
 
       {/* Introduction */}
       <section className="py-20">
-        <div className="max-w-5xl mx-auto px-6 space-y-8">
+        <div className="max-w-7xl mx-auto px-12 space-y-8">
           <div className="space-y-6">
             <p className="text-lg text-[#6F6F6F] leading-relaxed">
-              PashuVaani is an AI-driven animal health platform dedicated to making intelligent, accessible,
-              and preventive healthcare available for every animal.
+              Through their behaviour, posture, sounds, and subtle changes in activity, they express discomfort, illness, stress, and pain. 
+              Yet for many farmers, pet owners, and animal caretakers, these signals are difficult to interpret until the situation becomes serious.
+              This gap in understanding is one of the biggest challenges in animal care.
             </p>
             <p className="text-lg text-[#6F6F6F] leading-relaxed">
-              We combine <span className="font-semibold text-[#1F6559]">Artificial Intelligence</span>,
-              <span className="font-semibold text-[#1F6559]"> Veterinary Expertise</span>,
+              PashuVaani <span className="font-semibold text-[#1F6559]">was created to bridge this gap.</span>
+             {/* <span className="font-semibold text-[#1F6559]"> Veterinary Expertise</span>,
               <span className="font-semibold text-[#1F6559]"> Data Intelligence</span>, and
-              <span className="font-semibold text-[#1F6559]"> Compassionate Design</span> to build a smarter future for animal care.
+              <span className="font-semibold text-[#1F6559]"> Compassionate Design</span> to build a smarter future for animal care. */}
             </p>
             <p className="text-lg text-[#6F6F6F] leading-relaxed">
-              We are beginning our journey with pets — and building toward a universal animal health ecosystem.
+              PashuVaani is an<span className="font-semibold text-[#1F6559]"> AI-powered animal intelligence platform</span>, designed to help humans better understand the animals they care for. 
+              By combining artificial intelligence with veterinary knowledge, the platform helps interpret symptoms, behavioural signals, and observable changes that may indicate potential health concerns.
+              The goal is to support caretakers with early awareness and better understanding, so that they can take timely action when something seems wrong.
+            </p>
+            <p className="text-lg text-[#6F6F6F] leading-relaxed">
+              However, PashuVaani is <span className="font-semibold text-[#1F6559]">not a replacement for veterinary professionals</span>.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-6 py-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-8">
             <div className="p-6 rounded-2xl bg-[#1F6559]/5 border border-[#1F6559]/20 space-y-3">
               <Sparkles className="w-10 h-10 text-[#1F6559]" />
               <h3 className="heading-font font-semibold text-[#111111]">Artificial Intelligence</h3>
@@ -58,15 +64,11 @@ const AboutUs = () => {
 
           <div className="space-y-6 pt-8">
             <p className="text-lg text-[#6F6F6F] leading-relaxed">
-              PashuVaani exists to answer a simple but powerful question: <span className="font-semibold text-[#111111]">What if animal healthcare could be proactive instead of reactive?</span>
-            </p>
+              Veterinarians play a critical role in diagnosing and treating animal health conditions. 
+              PashuVaani is designed to assist and support, helping caretakers recognize early warning signs and guiding them toward seeking professional veterinary care when needed.            </p>
             <p className="text-lg text-[#6F6F6F] leading-relaxed">
-              By combining technology with empathy, we aim to empower pet parents and caregivers with timely insights,
-              trusted guidance, and peace of mind — exactly when it matters most.
-            </p>
-            <p className="text-lg text-[#6F6F6F] leading-relaxed">
-              Our mission is to make animal health intelligence available not just to a few, but to every household,
-              clinic, and community that cares for animals.
+              In this way, the platform works <span className="font-semibold text-[#1F6559]"> alongside veterinary expertise, </span> helping improve awareness and 
+              decision-making in animal care.
             </p>
           </div>
         </div>
@@ -77,9 +79,13 @@ const AboutUs = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="order-2 lg:order-1">
-              <img
-                src="/gopu.png"
-                className="w-full max-w-md mx-auto rounded-3xl"
+              <video
+                src="/gopuhivideo2.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-auto object-cover max-w-md mx-auto rounded-3xl"
               />
             </div>
             <div className="order-1 lg:order-2 space-y-6">
@@ -119,7 +125,7 @@ const AboutUs = () => {
           <p className="text-lg text-[#6F6F6F] leading-relaxed text-center">
             At the core of PashuVaani is our proprietary AI system designed to:
           </p>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
               { icon: Target, text: "Understand symptoms" },
               { icon: Zap, text: "Analyse behavioural patterns" },
@@ -169,7 +175,7 @@ const AboutUs = () => {
 
 
           {/* 2 Column Layout */}
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
 
             {/* LEFT SIDE STORY */}
@@ -207,7 +213,7 @@ const AboutUs = () => {
 
 
             {/* RIGHT SIDE HIGHLIGHT CARDS */}
-            <div className="grid sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
               {[
                 {
@@ -255,12 +261,14 @@ const AboutUs = () => {
       <section className="py-20">
         <div className="max-w-5xl mx-auto px-6 space-y-8">
           <h2 className="heading-font text-4xl font-bold text-[#111111] text-center">
-            Our Long-Term Vision
+            Our Mission
           </h2>
+          <p className="text-lg text-[#6F6F6F] leading-relaxed">
+              Our mission is to <span className="font-semibold text-[#1F6559]"> help humans understand animals better through intelligent technology </span> while supporting responsible veterinary care.
+            </p>
           <p className="text-lg text-[#6F6F6F] leading-relaxed text-center">
-            While we begin with pets, PashuVaani is designed to scale into:
-          </p>
-          <div className="grid md:grid-cols-3 gap-6">
+            By developing AI-powered tools that assist in interpreting animal health signals and behavioural patterns, PashuVaani aims to help caretakers recognize potential concerns earlier and make more informed decisions for the animals they care for.          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { icon: Globe, text: "Livestock health" },
               { icon: Award, text: "Dairy productivity" },
@@ -286,13 +294,14 @@ const AboutUs = () => {
           <h2 className="heading-font text-4xl font-bold text-[#111111] text-center">
             Why PashuVaani?
           </h2>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
+              "Farmers can recognize health concerns earlier",
+              "Pet owners can better understand their animals’ behaviour",
+              "Caretakers have access to intelligent guidance anytime",
+              "Veterinary professionals are supported by better early awareness tools",
               "AI-driven health intelligence",
-              "Human-centred design",
-              "Emotionally connected brand (Gopu)",
-              "Scalable tech foundation",
-              "Built for both urban and rural ecosystems"
+              "Emotionally connected brand (Gopu)"
             ].map((item, idx) => (
               <div key={idx} className="flex items-center space-x-3 p-4 bg-white rounded-xl border border-[#EAEAEA]">
                 <div className="w-6 h-6 text-[#1F6559] font-bold text-xl flex-shrink-0">✓</div>
@@ -315,7 +324,7 @@ const AboutUs = () => {
           <p className="text-lg text-[#6F6F6F] leading-relaxed">
             PashuVaani believes in blending:
           </p>
-          <p className="text-3xl font-bold text-[#1F6559]">
+          <p className="text-2xl md:text-3xl font-bold text-[#1F6559]">
             Compassion + Intelligence + Accessibility
           </p>
           <p className="text-lg text-[#6F6F6F] leading-relaxed">
@@ -330,7 +339,7 @@ const AboutUs = () => {
           <h2 className="heading-font text-4xl font-bold text-[#111111] text-center">
             Who We Serve
           </h2>
-          <div className="grid md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: Heart, text: "Pet parents" },
               { icon: Shield, text: "Veterinary professionals" },

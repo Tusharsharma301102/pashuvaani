@@ -20,9 +20,9 @@ function AppointmentsPage() {
   });
 
   const timeSlots = [
-    "9:00 AM","10:00 AM","11:00 AM","12:00 PM",
-    "1:00 PM","2:00 PM","3:00 PM","4:00 PM",
-    "5:00 PM","6:00 PM","7:00 PM","8:00 PM"
+    "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
+    "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM",
+    "5:00 PM", "6:00 PM", "7:00 PM", "8:00 PM"
   ];
 
   const handleSubmit = (e) => {
@@ -56,9 +56,9 @@ function AppointmentsPage() {
   };
 
   return (
-    <div className="container mx-auto p-6">
+    <div className="container mx-auto p-6 py-20 bg-gradient-to-b from-[#1FA7A6] via-[#38C2B4] to-[#78D65C]/10 min-h-screen">
 
-      <h1 className="text-3xl font-bold text-center mb-10">
+      <h1 className="text-3xl font-bold text-center text-white mb-10">
         Book Veterinary Appointment
       </h1>
 
@@ -82,7 +82,7 @@ function AppointmentsPage() {
             placeholder="Pet Name"
             className="border p-3 rounded"
             value={formData.pet_name}
-            onChange={(e)=>setFormData({...formData,pet_name:e.target.value})}
+            onChange={(e) => setFormData({ ...formData, pet_name: e.target.value })}
             required
           />
 
@@ -91,7 +91,7 @@ function AppointmentsPage() {
             placeholder="Pet Type (Dog, Cow, Cat...)"
             className="border p-3 rounded"
             value={formData.pet_type}
-            onChange={(e)=>setFormData({...formData,pet_type:e.target.value})}
+            onChange={(e) => setFormData({ ...formData, pet_type: e.target.value })}
             required
           />
 
@@ -102,7 +102,7 @@ function AppointmentsPage() {
           <select
             className="border p-3 rounded"
             value={formData.gender}
-            onChange={(e)=>setFormData({...formData,gender:e.target.value})}
+            onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
             required
           >
             <option value="">Select Gender</option>
@@ -115,7 +115,7 @@ function AppointmentsPage() {
             placeholder="Age"
             className="border p-3 rounded"
             value={formData.age}
-            onChange={(e)=>setFormData({...formData,age:e.target.value})}
+            onChange={(e) => setFormData({ ...formData, age: e.target.value })}
           />
 
           <div className="flex gap-2">
@@ -125,13 +125,13 @@ function AppointmentsPage() {
               placeholder="Weight"
               className="border p-3 rounded w-full"
               value={formData.weight}
-              onChange={(e)=>setFormData({...formData,weight:e.target.value})}
+              onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
             />
 
             <select
               className="border p-3 rounded"
               value={formData.weight_unit}
-              onChange={(e)=>setFormData({...formData,weight_unit:e.target.value})}
+              onChange={(e) => setFormData({ ...formData, weight_unit: e.target.value })}
             >
               <option>KG</option>
               <option>LBS</option>
@@ -150,7 +150,7 @@ function AppointmentsPage() {
             placeholder="Owner Name"
             className="border p-3 rounded"
             value={formData.owner_name}
-            onChange={(e)=>setFormData({...formData,owner_name:e.target.value})}
+            onChange={(e) => setFormData({ ...formData, owner_name: e.target.value })}
             required
           />
 
@@ -159,7 +159,7 @@ function AppointmentsPage() {
             placeholder="Owner Phone"
             className="border p-3 rounded"
             value={formData.owner_number}
-            onChange={(e)=>setFormData({...formData,owner_number:e.target.value})}
+            onChange={(e) => setFormData({ ...formData, owner_number: e.target.value })}
             required
           />
 
@@ -170,13 +170,13 @@ function AppointmentsPage() {
         <select
           className="border p-3 rounded w-full"
           value={formData.time_slot}
-          onChange={(e)=>setFormData({...formData,time_slot:e.target.value})}
+          onChange={(e) => setFormData({ ...formData, time_slot: e.target.value })}
           required
         >
 
           <option value="">Select Time Slot</option>
 
-          {timeSlots.map((slot)=>(
+          {timeSlots.map((slot) => (
             <option key={slot}>{slot}</option>
           ))}
 
@@ -190,7 +190,7 @@ function AppointmentsPage() {
             <input
               type="checkbox"
               checked={formData.vaccination_status}
-              onChange={(e)=>setFormData({...formData,vaccination_status:e.target.checked})}
+              onChange={(e) => setFormData({ ...formData, vaccination_status: e.target.checked })}
             />
             Pet is Vaccinated
           </label>
@@ -199,7 +199,7 @@ function AppointmentsPage() {
             <input
               type="checkbox"
               checked={formData.medical_history_available}
-              onChange={(e)=>setFormData({...formData,medical_history_available:e.target.checked})}
+              onChange={(e) => setFormData({ ...formData, medical_history_available: e.target.checked })}
             />
             Medical History Available
           </label>
@@ -210,13 +210,18 @@ function AppointmentsPage() {
 
         {formData.medical_history_available && (
 
-          <textarea
-            placeholder="Enter Medical History"
-            className="border p-3 rounded w-full"
-            rows="4"
-            value={formData.medical_history}
-            onChange={(e)=>setFormData({...formData,medical_history:e.target.value})}
-          />
+          <div className="space-y-3">
+            <p className="text-sm font-semibold text-red-600 bg-red-50 p-3 rounded-lg border border-red-100">
+              ⚠️ Please bring the medical History
+            </p>
+            <textarea
+              placeholder="want say something write here"
+              className="border p-3 rounded w-full"
+              rows="4"
+              value={formData.medical_history}
+              onChange={(e) => setFormData({ ...formData, medical_history: e.target.value })}
+            />
+          </div>
 
         )}
 
