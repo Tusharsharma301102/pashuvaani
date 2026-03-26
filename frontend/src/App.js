@@ -3,6 +3,8 @@ import { Toaster } from "sonner";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
+
 
 // ADMIN LAYOUT
 import AdminLayout from "./components/admin/AdminLayout";
@@ -20,6 +22,10 @@ import OurStory from "./pages/OurStory";
 import Contact from "./pages/Contact";
 import Careers from "./pages/Careers";
 import PashuCareSurakshaPlan from "./pages/PashuCareSurakshaPlan";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsModal from "./components/TermsModal";
+import PromoModal from "./components/PromoModal";
 
 // ADMIN PAGES
 import AdminLogin from "./pages/AdminLogin";
@@ -79,6 +85,8 @@ function Layout() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/pashucare-suraksha-plan" element={<PashuCareSurakshaPlan />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
 
 
           {/* ================= ADMIN LOGIN ================= */}
@@ -221,10 +229,13 @@ function App() {
     <div className="App min-h-screen flex flex-col">
 
       <BrowserRouter>
+        <ScrollToTop />
 
         <Layout />
 
         <Toaster position="top-right" />
+        <TermsModal />
+        <PromoModal />
 
       </BrowserRouter>
 

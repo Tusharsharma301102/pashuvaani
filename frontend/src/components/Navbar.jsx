@@ -90,7 +90,7 @@ const Navbar = () => {
     if (!isLoggedIn) {
       setShowAuth(true);
     } else {
-      navigate('/gopu');
+      window.dispatchEvent(new CustomEvent('openPromoModal'));
     }
   };
 
@@ -101,7 +101,7 @@ const Navbar = () => {
   return (
     <>
       <nav className="sticky top-0 z-50 bg-[#1F6559] shadow-md">
-        <div className="max-w-9xl mx-auto px-4 lg:px-6">
+        <div className="max-w-[110rem] mx-auto px-4 lg:px-6">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center z-50 mr-auto shrink-0" data-testid="logo-link">
@@ -177,7 +177,7 @@ const Navbar = () => {
             </div>
 
             {/* Right Side Actions */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-3 ml-4 lg:ml-8">
               <Button
                 onClick={handleGopuClick}
                 className="hidden lg:flex rounded-full bg-white text-[#1F6559] hover:bg-white/90 font-semibold"

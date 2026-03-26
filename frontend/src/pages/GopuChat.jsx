@@ -186,9 +186,12 @@ const GopuChat = () => {
         {/* Gopu Header */}
         <div className="text-center mb-8 space-y-4">
           <div className="w-24 h-24 mx-auto rounded-full overflow-hidden bg-white border-4 border-[#1F6559]/20 shadow-lg" style={{borderRadius: '50%'}}>
-            <img
-              src="/images/new-hero.jpg"
-              alt="Gopu AI"
+            <video
+                src="/gopuhivideo2.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
               className="w-full h-full object-cover"
               data-testid="gopu-avatar"
             />
@@ -318,7 +321,7 @@ const GopuChat = () => {
                 }
               }}
             />
-            <div className="flex items-center space-x-3">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:space-x-3">
               <input
                 type="file"
                 ref={fileInputRef}
@@ -352,7 +355,7 @@ const GopuChat = () => {
                 onClick={handleSend}
                 disabled={isLoading || (!input.trim() && !uploadedImage) || limitReached}
                 data-testid="send-message-button"
-                className="flex-1 rounded-full bg-[#1F6559] text-white hover:bg-[#184F46] disabled:bg-gray-300"
+                className="w-full sm:w-auto flex-1 rounded-full bg-[#1F6559] text-white hover:bg-[#184F46] disabled:bg-gray-300"
               >
                 <Send className="w-5 h-5 mr-2" />
                 Send
